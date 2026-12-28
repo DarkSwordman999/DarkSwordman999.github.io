@@ -1,0 +1,288 @@
+{
+  "ru": [
+    {
+      "repo": "credit-scoring-dss",
+      "label": "Кредитный скоринг",
+      "path": [
+        "Data Science",
+        "Основа ВКР: системы поддержки принятия решений на машинном обучении"
+      ]
+    },
+    {
+      "repo": "flower-demand-planning",
+      "label": "ФлораПлан",
+      "path": [
+        "Data Science",
+        "Основа ВКР: системы поддержки принятия решений на машинном обучении"
+      ]
+    },
+    {
+      "repo": "socioeconomic-factors-analysis",
+      "label": "socioeconomic-factors-analysis",
+      "path": [
+        "Data Science",
+        "Анализ данных и прикладной ML"
+      ]
+    },
+    {
+      "repo": "md2docx-math",
+      "label": "MathBridge",
+      "path": [
+        "Data Science",
+        "Анализ данных и прикладной ML"
+      ]
+    },
+    {
+      "repo": "visual-prolog-llm",
+      "label": "visual-prolog-llm",
+      "path": [
+        "Data Science",
+        "Языковые модели"
+      ]
+    },
+    {
+      "repo": "1c-enterprise-ml",
+      "label": "1c-enterprise-ml",
+      "path": [
+        "Data Science",
+        "Enterprise ML & Application Architecture"
+      ]
+    },
+    {
+      "repo": "kittygram-final-ad",
+      "label": "kittygram-final-ad",
+      "path": [
+        "Backend",
+        "Проекты Яндекс Практикума"
+      ]
+    },
+    {
+      "repo": "api-final-yatube-ad",
+      "label": "api-final-yatube-ad",
+      "path": [
+        "Backend",
+        "Проекты Яндекс Практикума"
+      ]
+    },
+    {
+      "repo": "the_snake",
+      "label": "Snake RL Lab",
+      "path": [
+        "Backend",
+        "Проекты Яндекс Практикума"
+      ]
+    },
+    {
+      "repo": "SALES",
+      "label": "SALES",
+      "path": [
+        "Backend",
+        "Базы данных"
+      ]
+    },
+    {
+      "repo": "VUZ-db",
+      "label": "VUZ-db",
+      "path": [
+        "Backend",
+        "Базы данных"
+      ]
+    },
+    {
+      "repo": "TAXI-db",
+      "label": "TAXI-db",
+      "path": [
+        "Backend",
+        "Базы данных"
+      ]
+    },
+    {
+      "repo": "lab6_Web",
+      "label": "lab6_Web",
+      "path": [
+        "Backend",
+        "Курс Python от практика из Сбера — 8 лабораторных"
+      ]
+    },
+    {
+      "repo": "lab7_Databases",
+      "label": "lab7_Databases",
+      "path": [
+        "Backend",
+        "Курс Python от практика из Сбера — 8 лабораторных"
+      ]
+    },
+    {
+      "repo": "lab8_Ecosystem",
+      "label": "lab8_Ecosystem",
+      "path": [
+        "Backend",
+        "Курс Python от практика из Сбера — 8 лабораторных"
+      ]
+    },
+    {
+      "repo": "restaurant-order-system",
+      "label": "Restaurant Order System",
+      "path": [
+        "Десктопные приложения"
+      ]
+    },
+    {
+      "repo": "construction-doc-storage",
+      "label": "DocStorage",
+      "path": [
+        "Десктопные приложения"
+      ]
+    },
+    {
+      "repo": "quotadeck",
+      "label": "QuotaDeck",
+      "path": [
+        "Десктопные приложения"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "repo": "credit-scoring-dss",
+      "label": "CreditDSS",
+      "path": [
+        "Data Science",
+        "ML-based decision support · thesis projects"
+      ]
+    },
+    {
+      "repo": "flower-demand-planning",
+      "label": "FloraPlan",
+      "path": [
+        "Data Science",
+        "ML-based decision support · thesis projects"
+      ]
+    },
+    {
+      "repo": "socioeconomic-factors-analysis",
+      "label": "socioeconomic-factors-analysis",
+      "path": [
+        "Data Science",
+        "Data analysis and applied ML"
+      ]
+    },
+    {
+      "repo": "md2docx-math",
+      "label": "MathBridge",
+      "path": [
+        "Data Science",
+        "Data analysis and applied ML"
+      ]
+    },
+    {
+      "repo": "visual-prolog-llm",
+      "label": "visual-prolog-llm",
+      "path": [
+        "Data Science",
+        "Language models"
+      ]
+    },
+    {
+      "repo": "1c-enterprise-ml",
+      "label": "1c-enterprise-ml",
+      "path": [
+        "Data Science",
+        "Enterprise ML and application architecture"
+      ]
+    },
+    {
+      "repo": "kittygram-final-ad",
+      "label": "kittygram-final-ad",
+      "path": [
+        "Backend and databases",
+        "Yandex Practicum projects"
+      ]
+    },
+    {
+      "repo": "api-final-yatube-ad",
+      "label": "api-final-yatube-ad",
+      "path": [
+        "Backend and databases",
+        "Yandex Practicum projects"
+      ]
+    },
+    {
+      "repo": "the_snake",
+      "label": "Snake RL Lab",
+      "path": [
+        "Backend and databases",
+        "Yandex Practicum projects"
+      ]
+    },
+    {
+      "repo": "SALES",
+      "label": "SALES",
+      "path": [
+        "Backend and databases",
+        "Database engineering"
+      ]
+    },
+    {
+      "repo": "VUZ-db",
+      "label": "VUZ-db",
+      "path": [
+        "Backend and databases",
+        "Database engineering"
+      ]
+    },
+    {
+      "repo": "TAXI-db",
+      "label": "TAXI-db",
+      "path": [
+        "Backend and databases",
+        "Database engineering"
+      ]
+    },
+    {
+      "repo": "lab6_Web",
+      "label": "lab6_Web",
+      "path": [
+        "Backend and databases",
+        "Python course taught by an industry practitioner"
+      ]
+    },
+    {
+      "repo": "lab7_Databases",
+      "label": "lab7_Databases",
+      "path": [
+        "Backend and databases",
+        "Python course taught by an industry practitioner"
+      ]
+    },
+    {
+      "repo": "lab8_Ecosystem",
+      "label": "lab8_Ecosystem",
+      "path": [
+        "Backend and databases",
+        "Python course taught by an industry practitioner"
+      ]
+    },
+    {
+      "repo": "restaurant-order-system",
+      "label": "Restaurant Order System",
+      "path": [
+        "Native desktop software"
+      ]
+    },
+    {
+      "repo": "construction-doc-storage",
+      "label": "DocStorage",
+      "path": [
+        "Native desktop software"
+      ]
+    },
+    {
+      "repo": "quotadeck",
+      "label": "QuotaDeck",
+      "path": [
+        "Native desktop software"
+      ]
+    }
+  ]
+}

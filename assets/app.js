@@ -4,9 +4,12 @@ const COPY={en:{skip:"Skip to content",navAbout:"About",navSkills:"Skills",navPr
 ru:{skip:"К содержанию",navAbout:"Обо мне",navSkills:"Навыки",navProjects:"Проекты",public:"PUBLIC PROFILE",focus:"BACKEND / DATA / ML",student:"ТулГУ · ИПМКН · прикладная информатика",heroTitle:"Из данных.<br>В <em>работающие</em><br>системы<span class='cursor' aria-hidden='true'></span>",heroLead:"Владислав, Python-разработчик. Проектирую базы данных и backend, создаю прикладные системы с ML, пользовательским интерфейсом и проверяемыми результатами.",viewProjects:"Смотреть проекты",studentShort:"Владислав · ТулГУ",terminal1:"domain → data → code → deploy",terminal2:"measure → compare → improve",terminal3:"real data, documented results",repos:"Репозитории",showcase:"В витрине",stars:"Звёзды",auto:"Автообновление GitHub",refresh:"Обновить ↻",aboutTitle:"Инженерный подход",aboutLead:"Три направления, которые объединяются в работающем продукте.",about1:"Системы и API",about1text:"Python, FastAPI и Django. Бизнес-логика, роли, веб-интерфейсы и транзакционные сценарии.",about2:"Данные и SQL",about2text:"PostgreSQL и SQL Server: ETL, индексы, консистентность, отчётность и воспроизводимые измерения.",about3:"Прикладной ML",about3text:"Скоринг, прогноз спроса, анализ данных, дообучение LLM. Реальные данные и явные ограничения моделей.",skillsTitle:"Карта навыков",skillsLead:"Живой граф: языки и технологии связаны с репозиториями, в которых они используются. Выбери узел, чтобы увидеть связи.",graphAll:"Все связи",graphCore:"Основные технологии",reset:"Сброс",legendSkill:"Навык",legendProject:"Проект",chooseNode:"Выбери узел",chooseText:"Перетащи узлы, приблизь карту или нажми на технологию. Связи основаны на открытых языках и темах репозиториев.",projectsTitle:"Проекты",projectsLead:"Рабочие приложения, базы данных и исследования. Витрина автоматически подхватывает новые публичные репозитории.",search:"Поиск проектов и технологий",contactTitle:"Код, исследования, развитие.",contactLead:"Открытые репозитории, исходный код, тесты и история изменений на GitHub.",visitGitHub:"Открыть GitHub ↗︎",footer:"Данные из публичного GitHub API · без искусственных коммитов",up:"Вверх ↑",all:"Все",ml:"Прикладной ML",data:"Данные / SQL",desktop:"Desktop",enterprise:"Enterprise",backend:"Backend",other:"Другие",open:"Подробнее →",updated:"Обновлён",result:"Проектов",empty:"Проекты не найдены. Попробуй другой запрос.",noDesc:"Документация находится в репозитории.",live:"LIVE · ",cached:"КЕШ · ",snapshot:"СБОРКА · ",links:"Связанные проекты",skills:"Связанные навыки",source:"Описание GitHub",repo:"Репозиторий ↗︎",demo:"Демо ↗︎",details:"Техническая документация ↗︎",loading:"Загрузка публичных репозиториев",failed:"GitHub временно недоступен",graphDetail:"Связанные репозитории"}};
 Object.assign(COPY.ru,{navContact:"Контакты",retype:"Повтор",graphAll:"Граф",graphCore:"Карточки",graphHint:"Перетащи узел · выбери, чтобы увидеть связи",allRepos:"Все репозитории на GitHub →",reset:"Сброс",graphDetail:"Связанные проекты"});
 Object.assign(COPY.en,{navContact:"Contact",retype:"Retype",graphAll:"Graph",graphCore:"Cards",graphHint:"Drag to pin · select to trace connections",allRepos:"All repositories on GitHub →",reset:"Reset layout",graphDetail:"Related repositories"});
+Object.assign(COPY.ru,{viewCards:"Карточки",viewTree:"Дерево",treeTitle:"Каталог проектов",treeEmpty:"Нет проектов в этой выборке",treeExpand:"Раскрыть всё",treeCollapse:"Свернуть всё",treeHint:"Выбери проект, чтобы открыть его карточку."});
+Object.assign(COPY.en,{viewCards:"Cards",viewTree:"Tree",treeTitle:"Project directory",treeEmpty:"No projects in this selection",treeExpand:"Expand all",treeCollapse:"Collapse all",treeHint:"Select a repository to open its details."});
 const getSetting=(k,f)=>{try{return localStorage.getItem(k)||f}catch{return f}},setSetting=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let locale=getSetting('ds.locale','ru')==='en'?'en':'ru',theme=getSetting('ds.theme.v2',matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')==='light'?'light':'dark';
 let dataset,featured={},projects=[],filter='all',query='',source='snapshot',graphMode='all',selectedId=null;
+let treeCatalog={ru:[],en:[]},projectView=getSetting('ds.projectView','cards')==='tree'?'tree':'cards';
 const tr=k=>COPY[locale][k]||k;
 const element=(tag,cls,content)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e};
 const svg=(tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};
@@ -22,7 +25,80 @@ $('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';setSetting('ds.them
 $('#year').textContent=new Date().getFullYear();$('#search').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();renderCards()});
 const formatRepo=r=>({...r,title:featured[r.name]?.title||r.name,category:classify(r),tech:techs(r)});
 function useDataset(data,kind){if(data.account!==OWNER||!Array.isArray(data.repositories)||!data.repositories.length)throw Error('Invalid public dataset');dataset=data;source=kind;projects=data.repositories.filter(r=>!ignored(r)).map(formatRepo);renderAll()}
-function renderAll(){if(!dataset)return;$('#repo-count').textContent=dataset.publicCount;$('#featured-count').textContent=projects.length;$('#star-count').textContent=dataset.repositories.reduce((n,r)=>n+(r.stars||0),0);$('#sync-state').textContent=tr(source).replace(/\s*·\s*$/,'');renderFilters();renderCards();renderGraph();setGraphMode()}
+// The README provides hierarchy, while the live public catalog is the source
+// of truth for visibility, project metadata and newly discovered repositories.
+function projectHierarchy(results){
+  const root={groups:new Map(),leaves:[]},available=new Map(results.map(r=>[r.name.toLowerCase(),r]));
+  const seen=new Set(),rows=Array.isArray(treeCatalog[locale])?treeCatalog[locale]:[];
+  function add(path,r,label){
+    let node=root;
+    for(const segment of path){if(!node.groups.has(segment))node.groups.set(segment,{groups:new Map(),leaves:[]});node=node.groups.get(segment)}
+    node.leaves.push({r,label});
+  }
+  for(const entry of rows){
+    if(!entry||typeof entry.repo!=='string'||!Array.isArray(entry.path))continue;
+    const r=available.get(entry.repo.toLowerCase());
+    if(!r||seen.has(r.name.toLowerCase()))continue;
+    const path=entry.path.filter(x=>typeof x==='string'&&x.trim()).slice(0,4);
+    if(!path.length)continue;
+    add(path,r,typeof entry.label==='string'?entry.label:r.title);
+    seen.add(r.name.toLowerCase());
+  }
+  for(const r of results){if(!seen.has(r.name.toLowerCase()))add([tr(r.category)],r,r.title)}
+  return root;
+}
+const countLeaves=node=>node.leaves.length+[...node.groups.values()].reduce((sum,n)=>sum+countLeaves(n),0);
+const treeStates=new WeakMap();
+function renderProjectTree(root,results,compact=false){
+  const saved=treeStates.get(root)||new Map();
+  treeStates.set(root,saved);
+  root.querySelectorAll('details[data-tree-key]').forEach(d=>saved.set(d.dataset.treeKey,d.open));
+  root.replaceChildren();
+  const top=element('div','tree-heading');
+  top.append(element('span','mono tree-command','$ tree -L 3 ./portfolio'),element('span','tree-count mono',String(results.length)));
+  root.append(top);
+  if(!results.length){root.append(element('p','empty',dataset?tr('treeEmpty'):tr('loading')));return}
+  const actions=element('div','tree-actions');
+  for(const [key,open] of [['treeExpand',true],['treeCollapse',false]]){
+    const b=element('button','text-btn',tr(key));b.type='button';
+    b.onclick=()=>root.querySelectorAll('details[data-tree-key]').forEach(d=>{d.open=open;saved.set(d.dataset.treeKey,open)});
+    actions.append(b);
+  }
+  if(!compact)actions.append(element('span','tree-hint',tr('treeHint')));
+  root.append(actions);
+  const hierarchy=projectHierarchy(results);
+  function traverse(n,path=[]){
+    const list=element('ul','tree-list');
+    for(const [name,child] of n.groups){
+      const li=element('li','tree-branch'),d=element('details','tree-folder'),key=JSON.stringify([...path,name]);
+      d.dataset.treeKey=key;d.open=saved.get(key)!==false;
+      const title=element('summary','tree-summary'),folder=element('span','tree-folder-icon','▱');folder.setAttribute('aria-hidden','true');
+      title.append(folder,element('span','tree-folder-name',name),element('span','tree-count mono',String(countLeaves(child))));
+      d.append(title,traverse(child,[...path,name]));li.append(d);list.append(li);
+    }
+    for(const {r,label} of n.leaves){
+      const li=element('li','tree-branch tree-leaf'),line=element('div','tree-leaf-line');
+      const b=element('button','tree-project',label||r.title);b.type='button';b.dataset.repo=r.name;b.setAttribute('aria-label',(label||r.title)+' — '+tr('open'));b.title=r.name;b.onclick=()=>openProject(r);
+      line.append(element('span','tree-file-icon','◇'),b);
+      if(!compact&&label!==r.name)line.append(element('span','tree-repo-name',r.name));
+      const link=element('a','tree-external','↗');link.href='https://github.com/'+OWNER+'/'+encodeURIComponent(r.name);link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',r.name+' — GitHub');line.append(link);
+      li.append(line);list.append(li);
+    }
+    return list;
+  }
+  root.append(traverse(hierarchy));
+}
+function refreshTerminalTrees(){$$('#term-results .terminal-tree-holder').forEach(root=>renderProjectTree(root,projects,true))}
+function setProjectView(view){
+  projectView=view;setSetting('ds.projectView',view);
+  $('#view-cards').setAttribute('aria-pressed',String(view==='cards'));
+  $('#view-tree').setAttribute('aria-pressed',String(view==='tree'));
+  $('#project-grid').hidden=view!=='cards';
+  $('#project-tree').hidden=view!=='tree';
+}
+$('#view-cards').onclick=()=>setProjectView('cards');
+$('#view-tree').onclick=()=>{setProjectView('tree');renderCards()};
+function renderAll(){if(!dataset)return;$('#repo-count').textContent=dataset.publicCount;$('#featured-count').textContent=projects.length;$('#star-count').textContent=dataset.repositories.reduce((n,r)=>n+(r.stars||0),0);$('#sync-state').textContent=tr(source).replace(/\s*·\s*$/,'');renderFilters();renderCards();refreshTerminalTrees();renderGraph();setGraphMode()}
 function renderFilters(){const root=$('#filters');root.replaceChildren();let kinds=['all',...['ml','data','enterprise','backend','desktop','other'].filter(x=>projects.some(r=>r.category===x))];if(!kinds.includes(filter))filter='all';kinds.forEach(c=>{const b=element('button','',tr(c));b.type='button';b.setAttribute('aria-pressed',String(c===filter));b.onclick=()=>{filter=c;renderFilters();renderCards()};root.append(b)})}
 function description(r){return featured[r.name]?.[locale]||r.description||tr('noDesc')}
 function reason(r){return featured[r.name]?.[locale==='ru'?'whyRu':'whyEn']||(locale==='ru'?'Изучить исходный код и историю разработки.':'Explore the source code and development history.')}
@@ -30,6 +106,7 @@ function reasonBlock(r){const box=element('div','project-reason');box.append(ele
 function renderCards(){const root=$('#project-grid');root.replaceChildren();const results=projects.filter(r=>(filter==='all'||r.category===filter)&&(!query||[r.name,r.title,r.description,description(r),reason(r),...r.tech].join(' ').toLowerCase().includes(query)));
 const featuredOrder=Object.keys(featured);results.sort((a,b)=>{const v=featuredOrder.indexOf(a.name),w=featuredOrder.indexOf(b.name);return Number(Boolean(featured[b.name]?.preview))-Number(Boolean(featured[a.name]?.preview))||(v<0?999:v)-(w<0?999:w)||String(b.pushedAt).localeCompare(String(a.pushedAt))});
 $('#result-count').textContent=tr('result')+' '+results.length+' / '+projects.length;
+renderProjectTree($('#project-tree'),results);setProjectView(projectView);
 if(!results.length){root.append(element('p','empty',tr('empty')));return}
 for(const [index,r] of results.entries()){const card=element('article','project-card'+(index===0&&featured[r.name]?.preview?' featured':''));const meta=featured[r.name];
 const body=element('div','project-content'),top=element('div','project-top');top.append(element('span','category',tr(r.category).toUpperCase()),element('span','','★ '+(r.stars||0)));body.append(top,element('h3','',r.title),element('p','',description(r)));
@@ -42,7 +119,7 @@ if(m?.preview){const img=element('img');img.src=m.preview;img.alt=r.title;img.on
 const details=m?.[locale==='ru'?'detailRu':'detailEn'];if(details)root.append(element('p','',details));root.append(reasonBlock(r));
 const data=element('div','dialog-data');data.append(element('strong','',tr('source')),element('p','',r.description||tr('noDesc')),element('span','','★ '+r.stars));
 const tags=element('div','project-tags');r.tech.forEach(t=>tags.append(element('span','tag',t)));data.append(tags);root.append(data);
-const actions=element('div','dialog-actions');actions.append(external('https://github.com/'+OWNER+'/'+encodeURIComponent(r.name),tr('repo'),true));if(m?.demo)actions.append(external(m.demo,tr('demo')));if(m?.evidence)actions.append(external('https://github.com/'+OWNER+'/'+encodeURIComponent(r.name)+'/blob/main/'+m.evidence,tr('details')));root.append(actions);if(!dlg.open)dlg.showModal()}
+const actions=element('div','dialog-actions');actions.append(external('https://github.com/'+OWNER+'/'+encodeURIComponent(r.name),tr('repo'),true));if(m?.demo)actions.append(external(m.demo,tr('demo')));if(m?.evidence)actions.append(external('https://github.com/'+OWNER+'/'+encodeURIComponent(r.name)+'/blob/'+encodeURIComponent(r.defaultBranch||'main')+'/'+m.evidence,tr('details')));root.append(actions);if(!dlg.open)dlg.showModal()}
 $('.dialog-close').onclick=()=>$('#project-dialog').close();
 $('#project-dialog').addEventListener('click',e=>{if(e.target===$('#project-dialog'))$('#project-dialog').close()});
 let nodes=[],edges=[],scale=1,pan={x:0,y:0},drag=null,scene=$('#scene'),network=$('#network');
@@ -99,10 +176,10 @@ function selectNode(n){selectedId=n.id;let linked=edges.filter(e=>e.a===n||e.b==
 async function liveRefresh(force=false){if(!dataset)return;const b=$('#refresh');b.disabled=true;try{const cached=JSON.parse(getSetting('ds.repoCache','null'));if(!force&&cached&&Date.now()-cached.saved<3600000&&new Date(cached.data.updatedAt)>=new Date(dataset.updatedAt)){useDataset(cached.data,'cached');return}
 const previous=new Map(dataset.repositories.map(r=>[r.name,r]));let rows=[];for(let page=1;page<=10;page++){const res=await fetch(BASE+'/repos?type=owner&per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(10000)});if(!res.ok)throw Error('GitHub rate limit or unavailable');const chunk=await res.json();if(!Array.isArray(chunk))throw Error('Invalid response');rows.push(...chunk);if(chunk.length<100)break;if(page===10)throw Error('Pagination limit')}
 const verified=rows.filter(r=>r.owner?.login?.toLowerCase()===OWNER.toLowerCase()&&r.private===false);if(verified.length!==rows.length||!verified.length)throw Error('Incomplete response');
-const data={...dataset,publicCount:verified.length,updatedAt:new Date().toISOString(),repositories:verified.map(r=>({name:r.name,description:r.description||'',url:r.html_url,homepage:r.homepage||'',archived:r.archived,fork:r.fork,language:r.language||'',languages:previous.get(r.name)?.languages|| (r.language?[{name:r.language,bytes:0}]:[]),topics:r.topics||[],pushedAt:r.pushed_at,stars:r.stargazers_count}))};useDataset(data,'live');setSetting('ds.repoCache',JSON.stringify({saved:Date.now(),data}))}catch{}finally{b.disabled=false}}
+const data={...dataset,publicCount:verified.length,updatedAt:new Date().toISOString(),repositories:verified.map(r=>({name:r.name,description:r.description||'',url:r.html_url,homepage:r.homepage||'',archived:r.archived,fork:r.fork,language:r.language||'',languages:previous.get(r.name)?.languages|| (r.language?[{name:r.language,bytes:0}]:[]),topics:r.topics||[],pushedAt:r.pushed_at,stars:r.stargazers_count,defaultBranch:r.default_branch||previous.get(r.name)?.defaultBranch||'main'}))};useDataset(data,'live');setSetting('ds.repoCache',JSON.stringify({saved:Date.now(),data}))}catch{}finally{b.disabled=false}}
 $('#refresh').onclick=()=>liveRefresh(true);
 applyLocale();
-Promise.all([fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('snapshot');return r.json()}),fetch('data/featured.json?v=6',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([d,f])=>{featured=f;useDataset(d,'snapshot');setTimeout(()=>liveRefresh(),1200)}).catch(()=>{$('#project-grid').append(element('p','empty',tr('failed')))});
+Promise.all([fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('snapshot');return r.json()}),fetch('data/featured.json?v=6',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})),fetch('data/project-tree.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,f,t])=>{featured=f;treeCatalog=t;useDataset(d,'snapshot');setTimeout(()=>liveRefresh(),1200)}).catch(()=>{$('#project-grid').append(element('p','empty',tr('failed')))});
 
 // A local, deterministic portfolio terminal. Commands only display already-public metadata.
 let scrambleRun=0,terminalMode='main';
@@ -111,8 +188,8 @@ $('#hero-replay').onclick=replayNickname;
 function startBoot(){const boot=$('#boot');let seen=false;try{seen=sessionStorage.getItem('ds.boot.v2')==='yes';sessionStorage.setItem('ds.boot.v2','yes')}catch{};if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){boot.classList.add('done');replayNickname()}else setTimeout(()=>{boot.classList.add('done');replayNickname()},1150)}
 startBoot();
 function updateClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('en-GB',{timeZone:'Europe/Moscow',hour12:false})+' MSK'}updateClock();setInterval(updateClock,1000);
-function termPrint(command,value){const root=$('#term-results');const prompt=element('p','', 'dark ~ $ '+command);prompt.style.color='#ff444a';root.append(prompt,element('div','',value));while(root.children.length>24)root.firstElementChild.remove();root.scrollTop=root.scrollHeight}
-function termCommand(raw){const c=raw.toLowerCase().trim();if(!c)return;switch(c){case'help':termPrint(c,'whoami · skills · projects · matrix · glitch · clear');break;case'whoami':termPrint(c,'DarkSwordman999 / Python · PostgreSQL · Applied ML');break;case'skills':termPrint(c,[...new Set(projects.flatMap(r=>r.tech))].sort().join(' · ')||'Loading…');break;case'projects':termPrint(c,projects.map(r=>'./'+r.name).join('\n')||'Loading…');break;case'matrix':document.body.classList.add('matrix-mode');termPrint(c,'01001000 01000101 01001100 01001100 01001111\n'+Array.from({length:5},()=>Array.from({length:28},()=>Math.random()>.5?'1':'0').join('')).join('\n'));setTimeout(()=>document.body.classList.remove('matrix-mode'),1400);break;case'glitch':replayNickname();termPrint(c,'display signal reinitialized');break;case'clear':$('#term-results').replaceChildren();break;default:termPrint(c,'Unknown command. Type help.')}}
+function termPrint(command,value){const root=$('#term-results');const prompt=element('p','', 'dark ~ $ '+command);prompt.style.color='#ff444a';root.append(prompt,typeof value==='string'?element('div','',value):value);while(root.children.length>24)root.firstElementChild.remove();root.scrollTop=typeof value==='string'?root.scrollHeight:Math.max(0,root.scrollTop+prompt.getBoundingClientRect().top-root.getBoundingClientRect().top)}
+function termCommand(raw){const c=raw.toLowerCase().trim();if(!c)return;switch(c){case'help':termPrint(c,'whoami · skills · projects · tree · matrix · glitch · clear');break;case'whoami':termPrint(c,'DarkSwordman999 / Python · PostgreSQL · Applied ML');break;case'skills':termPrint(c,[...new Set(projects.flatMap(r=>r.tech))].sort().join(' · ')||'Loading…');break;case'projects':termPrint(c,projects.map(r=>'./'+r.name).join('\n')||'Loading…');break;case'tree':{const tree=element('div','terminal-tree-holder');renderProjectTree(tree,projects,true);termPrint(c,tree);break}case'matrix':document.body.classList.add('matrix-mode');termPrint(c,'01001000 01000101 01001100 01001100 01001111\n'+Array.from({length:5},()=>Array.from({length:28},()=>Math.random()>.5?'1':'0').join('')).join('\n'));setTimeout(()=>document.body.classList.remove('matrix-mode'),1400);break;case'glitch':replayNickname();termPrint(c,'display signal reinitialized');break;case'clear':$('#term-results').replaceChildren();break;default:termPrint(c,'Unknown command. Type help.')}}
 $('#terminal-form').addEventListener('submit',e=>{e.preventDefault();const input=$('#term-input');termCommand(input.value);input.value=''});$$('[data-command]').forEach(b=>b.onclick=()=>termCommand(b.dataset.command));
 $('#term-main').onclick=()=>{terminalMode='main';$('#term-main').classList.add('active');$('#term-json').classList.remove('active');$('#term-initial').hidden=false;$('#term-results').replaceChildren()};
 $('#term-json').onclick=()=>{terminalMode='json';$('#term-json').classList.add('active');$('#term-main').classList.remove('active');$('#term-initial').hidden=true;$('#term-results').replaceChildren();termPrint('cat projects.json',JSON.stringify({owner:OWNER,public:dataset?.publicCount??null,showcased:projects.length,repositories:projects.map(x=>x.name)},null,2))};

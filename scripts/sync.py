@@ -4,6 +4,7 @@ import argparse, base64, json, os, shutil, urllib.request, urllib.error, urllib.
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from io import BytesIO
+from project_tree import parse_readme
 
 OWNER = "DarkSwordman999"
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,6 +92,15 @@ def build(out, offline=False):
     if offline:return
     data=get_data()
     (out/"data"/"projects.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    # Refresh the public README hierarchy. A network failure retains the
+    # committed bilingual snapshot; live catalog still includes new projects.
+    try:
+        profile = next(r for r in data["repositories"] if r["name"].casefold()==OWNER.casefold())
+        tree = {lang:parse_readme(public_content(profile,filename,500_000).decode("utf-8-sig"))
+                for lang,filename in (("ru","README.md"),("en","README.en.md"))}
+        (out/"data"/"project-tree.json").write_text(json.dumps(tree,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    except (StopIteration,urllib.error.HTTPError,ValueError,OSError,TypeError) as exc:
+        print("Retaining project tree snapshot:",type(exc).__name__)
     # Optional screenshots follow known public repository paths automatically;
     # if a path disappears, retain the previous verified preview, not private files.
     from PIL import Image
