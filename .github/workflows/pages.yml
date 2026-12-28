@@ -25,7 +25,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow
       - name: Validate portfolio manifest contract
-        run: |\n          python scripts/test_manifest.py\n          python scripts/test_project_tree.py
+        run: |
+          python scripts/test_manifest.py
+          python scripts/test_project_tree.py
       - name: Fetch current public repositories and build
         run: python scripts/sync.py
         env:
