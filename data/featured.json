@@ -30,15 +30,15 @@
   "SALES": {
     "title": "SALES",
     "category": "data",
-    "ru": "Администрирование базы продаж и остатков, SQL-отчёты, конкурентные транзакции и восстановление.",
-    "en": "Sales and inventory database administration, SQL reports, concurrent transactions and recovery.",
-    "detailRu": "PostgreSQL и SQL Server: миграции, резервные копии и воспроизводимые проверки.",
-    "detailEn": "PostgreSQL and SQL Server: migration, backups and reproducible verification.",
-    "evidence": "docs/setup.md",
+    "ru": "Хранение розничных продаж: транзакционная касса PostgreSQL, CDC, витрины ClickHouse и Redis-кэш; перенос в SQL Server.",
+    "en": "Retail storage engineering: transactional PostgreSQL checkout, CDC, ClickHouse analytical views, Redis cache and SQL Server migration.",
+    "detailRu": "141 528 сохранённых продаж за 30 минут без ошибок, 8 215 сверенных запросов за 15 минут на 2 млн строках. Два CI-хоста, зашифрованное WAL-восстановление за 25–27 секунд.",
+    "detailEn": "141,528 committed sales in 30 minutes with zero errors; 8,215 validated analytics queries on two million rows in 15 minutes. Two CI machines, encrypted WAL recovery in 25–27 seconds.",
+    "evidence": "storage/docs/soak-results.md",
     "preview": "assets/sales.webp",
     "previewPath": "docs/retail-monthly-sales.png",
-    "whyRu": "Изучить SQL-миграции, конкурентность транзакций и проверяемые сценарии восстановления базы продаж.",
-    "whyEn": "Study SQL migrations, transaction concurrency and reproducible recovery checks for a sales database."
+    "whyRu": "Изучить синхронный PostgreSQL/Patroni, CDC, маршрутизацию, измеренную нагрузку и двухмашинное восстановление.",
+    "whyEn": "Explore synchronous PostgreSQL/Patroni, CDC, routing, sustained load tests and two-machine recovery."
   },
   "VUZ-db": {
     "title": "VUZ-db",
@@ -109,13 +109,15 @@
   "socioeconomic-factors-analysis": {
     "title": "Regional analytics",
     "category": "ml",
-    "ru": "Анализ социально-экономических факторов регионов России на данных Росстата.",
-    "en": "Socioeconomic analysis of Russian regions on Rosstat data.",
+    "ru": "Панельное исследование 82 регионов России за 2000–2023 годы на официальных данных Росстата.",
+    "en": "Panel study of 82 Russian regions (2000–2023) using official Rosstat data.",
     "evidence": "results/REPORT.md",
     "preview": "assets/regions.webp",
     "previewPath": "results/figures/effects.png",
-    "whyRu": "Проверить анализ региональных показателей по открытым данным, графики и исследовательские выводы.",
-    "whyEn": "Inspect regional indicators from public data, charts and research findings."
+    "whyRu": "Проверить воспроизводимый анализ и многомерные методы, сравнить классификацию регионов и карту сходства без причинных утверждений.",
+    "whyEn": "Inspect reproducible econometrics, regional classification and similarity maps without causal overclaims.",
+    "detailRu": "1 940 наблюдений, 12 показателей, фиксированные эффекты и устойчивость; Varimax, LDA/QDA, канонические корреляции, MANOVA, MDS. Интерактивная типология в Streamlit.",
+    "detailEn": "1,940 observations, 12 indicators, fixed effects and robustness checks; Varimax, LDA/QDA, canonical correlations, MANOVA and MDS. Interactive Streamlit views."
   },
   "kittygram-final-ad": {
     "title": "Kittygram",
