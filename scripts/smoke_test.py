@@ -15,8 +15,12 @@ try:
         page=browser.new_page(viewport={"width":1440,"height":1000},color_scheme="dark")
         errors=[];page.on("pageerror",lambda e: errors.append(str(e)))
         page.route("https://api.github.com/**",lambda r:r.abort())
-        fixture=json.loads((ROOT/"data"/"projects.json").read_text())
+        fixture=json.loads((ROOT/"data"/"projects.json").read_text(encoding="utf-8"))
         fixture["repositories"].append({"name":"future-widget-test","description":"Uncurated public desktop tool","fork":False,"archived":False,"topics":["desktop","python","pyside6"],"language":"Python","languages":[{"name":"Python","bytes":1}],"stars":0,"pushedAt":"2026-01-01"})
+        names={r["name"] for r in fixture["repositories"]}
+        if "md2docx-math" not in names:
+            fixture["repositories"].append({"name":"md2docx-math","description":"Contribution fixture","fork":True,"archived":False,"topics":["machine-learning","pyside6"],"language":"Python","languages":[{"name":"Python","bytes":1}],"stars":0,"pushedAt":"2026-01-01"})
+        fixture["repositories"].append({"name":"unrelated-fork-test","description":"Excluded fork","fork":True,"archived":False,"topics":["portfolio-showcase"],"language":"Python","languages":[],"stars":0,"pushedAt":"2026-01-01"})
         page.route("**/data/projects.json",lambda route:route.fulfill(json=fixture))
         page.goto(f"http://127.0.0.1:{server.server_port}")
         page.wait_for_selector(".project-card")
@@ -32,6 +36,8 @@ try:
         assert not any(x["label"].startswith("lab") or x["label"] in {"Snake","Kittygram","Yatube API"} for x in cards)
         assert any(x["label"]=="Snake RL Lab" and x["preview"] for x in cards)
         assert any(x["label"]=="future-widget-test" for x in cards)
+        assert any(x["label"]=="MathBridge" and x["preview"] for x in cards)
+        assert not any(x["label"]=="unrelated-fork-test" for x in cards)
         page.locator(".project-open").first.click()
         assert page.locator("dialog").is_visible()
         assert page.locator("dialog .project-reason").is_visible()

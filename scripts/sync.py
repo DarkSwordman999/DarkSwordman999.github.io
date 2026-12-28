@@ -30,7 +30,7 @@ def get_data():
     result=[]
     for r in rows:
         path=f"/repos/{OWNER}/{urllib.parse.quote(r['name'],safe='')}/languages"
-        langs=fetch(path) if not r["fork"] else {}
+        langs=fetch(path) if not r["fork"] or r["name"]=="md2docx-math" else {}
         if not isinstance(langs,dict) or any(not isinstance(n,int) or n<0 for n in langs.values()):
             raise ValueError("Invalid language data")
         result.append({"name":r["name"],"description":r["description"] or "","url":r["html_url"],
@@ -94,8 +94,8 @@ def build(out, offline=False):
     # Optional screenshots follow known public repository paths automatically;
     # if a path disappears, retain the previous verified preview, not private files.
     from PIL import Image
-    featured=json.loads((ROOT/"data"/"featured.json").read_text())
-    repos={r["name"]:r for r in data["repositories"] if not r["fork"]}
+    featured=json.loads((ROOT/"data"/"featured.json").read_text(encoding="utf-8"))
+    repos={r["name"]:r for r in data["repositories"] if not r["fork"] or (r["name"]=="md2docx-math" and featured.get(r["name"],{}).get("allowFork") is True)}
     for name,repo in repos.items():
         if name in featured or repo.get("archived") or "portfolio-showcase" not in repo.get("topics",[]):continue
         try:

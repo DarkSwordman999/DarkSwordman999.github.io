@@ -146,5 +146,20 @@
     "whyRu": "Запустить обученного агента, увидеть реальные траектории и воспроизвести сравнение RL с классическим планированием.",
     "whyEn": "Run the trained agent, inspect actual gameplay and reproduce RL versus classical planning benchmarks.",
     "evidence": "docs/rl/EXPERIMENT.md"
+  },
+  "md2docx-math": {
+    "title": "MathBridge",
+    "category": "ml",
+    "ru": "Локальный редактор Markdown и OCR формул со скриншотов в редактируемые уравнения Word.",
+    "en": "Offline Markdown and screenshot formula OCR into editable Word equations.",
+    "detailRu": "Доработка MIT-форка: Python и Qt, переносимый OMML, ONNX OCR, детектор формул. На 2300 тестовых формулах CROHME recall классификатора 97,78%; PR открыт.",
+    "detailEn": "Independent MIT fork extension: Python and Qt, portable OMML, ONNX OCR and formula detection. 97.78% classifier recall on 2,300 CROHME test formulas; upstream PR open.",
+    "whyRu": "Посмотрите реальное исправление open-source, измерения на CROHME и как из скриншота получается нативная формула Word.",
+    "whyEn": "Inspect the real upstream bug fix, CROHME measurements, and an editable Word equation produced from a screenshot.",
+    "previewPath": "docs/screenshots/ocr.png",
+    "evidence": "docs/ML.md",
+    "showcase": true,
+    "allowFork": true,
+    "preview": "assets/mathbridge.webp"
   }
 }

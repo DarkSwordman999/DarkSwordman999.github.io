@@ -13,3 +13,5 @@ Run locally with `python -m http.server 8000`. Use `python scripts/sync.py --off
 [Русский](README.md) · [Portfolio](https://darkswordman999.github.io/)
 
 New public repositories are discovered automatically. To opt in to a polished bilingual showcase without editing this site, add the `portfolio-showcase` topic and a data-only `docs/portfolio.json` containing the fields described in the Russian README, including optional project-local preview and evidence paths. Existing curated entries take precedence. The build validates the manifest and imports the public preview; it never executes repository metadata.
+
+Fork exception: only the verified MathBridge contribution, explicitly curated. Other forks remain hidden.
