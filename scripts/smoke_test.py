@@ -18,6 +18,9 @@ try:
         page.wait_for_selector(".project-card")
         page.wait_for_selector(".boot.done",state="attached")
         assert page.locator(".project-card").count()>0
+        assert page.locator(".project-card .project-reason").count()==page.locator(".project-card").count()
+        assert page.locator(".project-card .project-foot span").count()==0
+        assert "28" not in page.locator("#sync-state").inner_text()
         assert page.locator(".node.skill").count()>0
         assert page.locator(".node.hub").count()>0
         cards=page.locator(".project-card").evaluate_all("els=>els.map(e=>({label:e.querySelector('h3').textContent,preview:!!e.querySelector('img')}))")
@@ -25,6 +28,7 @@ try:
         assert not any(x["label"].startswith("lab") or x["label"] in {"Snake","Kittygram","Yatube API"} for x in cards)
         page.locator(".project-open").first.click()
         assert page.locator("dialog").is_visible()
+        assert page.locator("dialog .project-reason").is_visible()
         page.locator(".dialog-close").click()
         page.locator("#search").fill("TAXI")
         assert page.locator(".project-card").count()==1
@@ -39,6 +43,7 @@ try:
         page.locator("#graphAll").click()
         page.locator("#en").click()
         assert page.locator("html").get_attribute("lang")=="en"
+        assert page.locator(".project-reason strong").first.inner_text()=="WHY EXPLORE"
         page.locator("#theme").click()
         assert page.locator("html").get_attribute("data-theme")=="light"
         page.locator("#hero-replay").click()
