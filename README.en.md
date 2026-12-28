@@ -11,3 +11,5 @@ Projects with genuine screenshots from their public repositories precede project
 Run locally with `python -m http.server 8000`. Use `python scripts/sync.py --offline` to build from the included verified snapshot, or install Pillow and run `python scripts/sync.py` to refresh public data in `dist/`.
 
 [Русский](README.md) · [Portfolio](https://darkswordman999.github.io/)
+
+New public repositories are discovered automatically. To opt in to a polished bilingual showcase without editing this site, add the `portfolio-showcase` topic and a data-only `docs/portfolio.json` containing the fields described in the Russian README, including optional project-local preview and evidence paths. Existing curated entries take precedence. The build validates the manifest and imports the public preview; it never executes repository metadata.

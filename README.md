@@ -35,3 +35,7 @@ python scripts/sync.py
 Актуальный сайт: https://darkswordman999.github.io/
 
 [English](README.en.md)
+
+## Новые проекты без правки сайта
+
+Публичный репозиторий появляется автоматически по данным GitHub. Чтобы добавить портфолио-превью и двуязычную карточку **без редактирования этого сайта**, добавьте тему `portfolio-showcase` и файл `docs/portfolio.json`: `title`, `category` (ml/data/desktop/enterprise/backend/other), `ru`, `en`, `whyRu`, `whyEn`, необязательные `detailRu`, `detailEn`, `previewPath` (PNG/JPG/WebP внутри docs) и `evidence` (MD/PDF/JSON внутри docs). При очередном обновлении Pages файл проверяется по белому списку полей, а превью импортируется из публичного репозитория. Существующие вручную оформленные карточки имеют приоритет. Никакой код из метаданных не исполняется.

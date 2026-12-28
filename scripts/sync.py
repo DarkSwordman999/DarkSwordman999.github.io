@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse, base64, json, os, shutil, urllib.request, urllib.error, urllib.parse
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from io import BytesIO
 
 OWNER = "DarkSwordman999"
@@ -41,6 +41,48 @@ def get_data():
     return {"account":OWNER,"avatar":user["avatar_url"],"profile":user["html_url"],
             "updatedAt":datetime.now(timezone.utc).isoformat(),"publicCount":user["public_repos"],"repositories":result}
 
+def public_content(repo, path, max_bytes):
+    """Read an owned public repository's content by observed default branch."""
+    name=urllib.parse.quote(repo["name"],safe="")
+    query=urllib.parse.urlencode({"ref":repo["defaultBranch"]})
+    item=fetch(f"/repos/{OWNER}/{name}/contents/{urllib.parse.quote(path,safe='/')}?{query}")
+    if not isinstance(item,dict) or item.get("type")!="file" or item.get("encoding")!="base64" or not 0<=item.get("size",max_bytes+1)<=max_bytes:
+        raise ValueError("Invalid public content")
+    content=base64.b64decode(item["content"])
+    if len(content)>max_bytes:raise ValueError("Public content too large")
+    return content
+
+def safe_path(value, extensions=None):
+    if not isinstance(value,str) or not value or len(value)>180 or any(ch in value for ch in ("\\",":","?","#","%")):
+        return None
+    path=PurePosixPath(value)
+    if not path.parts or path.is_absolute() or ".." in path.parts or path.parts[0]!="docs":return None
+    if extensions and path.suffix.lower() not in extensions:return None
+    return path.as_posix()
+
+def validate_manifest(raw, repo):
+    """Data-only manifest, no HTML, external links, or arbitrary local write paths."""
+    if not isinstance(raw,dict):raise ValueError("Invalid portfolio manifest")
+    title=raw.get("title")
+    category=raw.get("category")
+    if not isinstance(title,str) or not 1<=len(title.strip())<=90 or category not in {"ml","data","desktop","enterprise","backend","other"}:
+        raise ValueError("Invalid portfolio title/category")
+    meta={"title":title.strip(),"category":category,"showcase":True}
+    for key in ("ru","en","detailRu","detailEn","whyRu","whyEn"):
+        value=raw.get(key)
+        if isinstance(value,str) and 1<=len(value)<=500:meta[key]=value
+    for required in ("ru","en","whyRu","whyEn"):
+        if required not in meta:raise ValueError("Missing bilingual portfolio description")
+    evidence=safe_path(raw.get("evidence"),{".md",".pdf",".json"})
+    if evidence:meta["evidence"]=evidence
+    preview=safe_path(raw.get("previewPath"),{".png",".jpg",".jpeg",".webp"})
+    if preview:
+        safe_name=repo["name"]
+        if not safe_name.replace("-","").replace("_","").replace(".","").isalnum():raise ValueError("Invalid repository name")
+        meta["previewPath"]=preview
+        meta["preview"]=f"assets/repo-{safe_name.lower()}.webp"
+    return meta
+
 def build(out, offline=False):
     if out.resolve()==ROOT:raise ValueError("Use a separate output directory")
     for n in ["assets","data"]:shutil.copytree(ROOT/n,out/n,dirs_exist_ok=True)
@@ -54,16 +96,23 @@ def build(out, offline=False):
     from PIL import Image
     featured=json.loads((ROOT/"data"/"featured.json").read_text())
     repos={r["name"]:r for r in data["repositories"] if not r["fork"]}
+    for name,repo in repos.items():
+        if name in featured or repo.get("archived") or "portfolio-showcase" not in repo.get("topics",[]):continue
+        try:
+            manifest=json.loads(public_content(repo,"docs/portfolio.json",32_000))
+            featured[name]=validate_manifest(manifest,repo)
+        except (urllib.error.HTTPError,ValueError,OSError,TypeError) as exc:
+            print("Portfolio manifest unavailable:",name,type(exc).__name__)
     for name,meta in featured.items():
         if name not in repos or "previewPath" not in meta:continue
-        p=urllib.parse.quote(meta["previewPath"],safe="/")
-        query=urllib.parse.urlencode({"ref":repos[name]["defaultBranch"]})
         try:
-            item=fetch(f"/repos/{OWNER}/{urllib.parse.quote(name,safe='')}/contents/{p}?{query}")
-            if item.get("type")!="file" or item.get("encoding")!="base64" or item.get("size",0)>5_000_000:continue
-            image=Image.open(BytesIO(base64.b64decode(item["content"]))).convert("RGB")
+            content=public_content(repos[name],meta["previewPath"],5_000_000)
+            image=Image.open(BytesIO(content)).convert("RGB")
             image.thumbnail((1200,850));image.save(out/meta["preview"],quality=84)
-        except (urllib.error.HTTPError,ValueError,OSError) as exc:print("Retaining known preview:",name,type(exc).__name__)
+        except (urllib.error.HTTPError,ValueError,OSError) as exc:
+            print("Retaining known preview:",name,type(exc).__name__)
+            if not (out/meta["preview"]).is_file():meta.pop("preview",None)
+    (out/"data"/"featured.json").write_text(json.dumps(featured,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Verified",len(data["repositories"]),"public repos; generated",data["updatedAt"])
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,default=ROOT/"dist");p.add_argument("--offline",action="store_true");a=p.parse_args()
