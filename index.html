@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Владислав · DarkSwordman999. Backend, Data Engineering, прикладной ML. Портфолио проектов и интерактивный граф навыков.">
+<meta name="theme-color" content="#080e0b"><title>DarkSwordman999 · Engineering portfolio</title>
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/app.js"></script>
+</head><body>
+<a class="skip" href="#main" data-i="skip">К содержанию</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="#main"><span class="brandmark">DS</span><span class="brandname">DarkSwordman<span class="accent">999</span></span></a>
+<nav aria-label="Навигация"><a href="#about" data-i="navAbout">Обо мне</a><a href="#skills" data-i="navSkills">Навыки</a><a href="#projects" data-i="navProjects">Проекты</a></nav>
+<div class="controls"><div class="lang" aria-label="Language"><button type="button" id="ru" aria-pressed="true">RU</button><button type="button" id="en" aria-pressed="false">EN</button></div><button id="theme" class="icon" type="button" aria-label="Сменить тему">◐</button></div>
+</div></header>
+<main id="main" class="wrap">
+<div class="statusline"><span><i class="live"></i> <span data-i="public">PUBLIC PROFILE</span></span><span class="mono" data-i="focus">BACKEND / DATA / ML</span><span class="mono" id="sync-state">GITHUB · …</span></div>
+<section class="hero">
+<div class="hero-copy"><span class="eyebrow"><span class="slash">//</span> <span data-i="student">ТулГУ · ИПМКН · прикладная информатика</span></span>
+<h1 data-i="heroTitle">Из данных.<br>В <em>работающие</em><br>системы<span class="cursor" aria-hidden="true"></span></h1>
+<p class="lead" data-i="heroLead">Владислав, Python-разработчик. Проектирую базы данных и backend, создаю прикладные системы с ML, пользовательским интерфейсом и проверяемыми результатами.</p>
+<div class="hero-actions"><a class="button primary" href="#projects"><span data-i="viewProjects">Смотреть проекты</span> ↗︎</a><a class="button secondary" href="https://github.com/DarkSwordman999" target="_blank" rel="noopener">GitHub ↗︎</a></div>
+<div class="chips"><span>Python</span><span>PostgreSQL</span><span>FastAPI</span><span>Applied ML</span><span>C++ / WinAPI</span></div>
+</div>
+<aside class="identity"><div class="terminal-top"><span><i></i><i></i><i></i></span><span>~/portfolio</span><span>⌘</span></div>
+<div class="identity-body"><div class="avatar-row"><img src="assets/avatar.png" alt="DarkSwordman999" width="72" height="72"><div><p class="eyebrow">GITHUB / ENGINEERING</p><h2>DarkSwordman999</h2><p data-i="studentShort">Владислав · ТулГУ</p></div></div>
+<div class="terminal-lines"><span><b>❯</b> <span data-i="terminal1">domain → data → code → deploy</span></span><span><b>❯</b> <span data-i="terminal2">measure → compare → improve</span></span><span><b>❯</b> <span data-i="terminal3">real data, documented results</span></span></div>
+<div class="stats"><div><strong id="repo-count">—</strong><small data-i="repos">Репозитории</small></div><div><strong id="featured-count">—</strong><small data-i="showcase">В витрине</small></div><div><strong id="star-count">—</strong><small data-i="stars">Звёзды</small></div></div>
+<div class="terminal-footer"><span><i class="live"></i> <span data-i="auto">Автообновление GitHub</span></span><button class="text-btn" id="refresh" type="button" data-i="refresh">Обновить ↻</button></div></div></aside>
+</section>
+<section id="about" class="section"><div class="section-head"><div class="eyebrow"><span>01</span> / ABOUT</div><h2 data-i="aboutTitle">Инженерный подход</h2><p data-i="aboutLead">Три направления, которые объединяются в работающем продукте.</p></div>
+<div class="about-grid"><article class="about-card"><div class="glyph">⌘</div><small>01 / BACKEND</small><h3 data-i="about1">Системы и API</h3><p data-i="about1text">Python, FastAPI и Django. Бизнес-логика, роли, веб-интерфейсы и транзакционные сценарии.</p></article><article class="about-card"><div class="glyph">▤</div><small>02 / DATA</small><h3 data-i="about2">Данные и SQL</h3><p data-i="about2text">PostgreSQL и SQL Server: ETL, индексы, консистентность, отчётность и воспроизводимые измерения.</p></article><article class="about-card"><div class="glyph">✳</div><small>03 / INTELLIGENCE</small><h3 data-i="about3">Прикладной ML</h3><p data-i="about3text">Скоринг, прогноз спроса, анализ данных, дообучение LLM. Реальные данные и явные ограничения моделей.</p></article></div>
+</section>
+<section id="skills" class="section"><div class="section-head"><div class="eyebrow"><span>02</span> / KNOWLEDGE GRAPH</div><h2 data-i="skillsTitle">Карта навыков</h2><p data-i="skillsLead">Живой граф: языки и технологии связаны с репозиториями, в которых они используются. Выбери узел, чтобы увидеть связи.</p></div>
+<div class="graph-shell"><div class="graph-toolbar"><div class="graph-switch"><button type="button" id="graphAll" aria-pressed="true" data-i="graphAll">Все связи</button><button type="button" id="graphCore" aria-pressed="false" data-i="graphCore">Основные технологии</button></div><div class="graph-controls"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="reset-graph" data-i="reset">Сброс</button></div></div>
+<div class="graph-content"><div class="graph-area"><svg id="network" viewBox="0 0 840 520" role="group" aria-label="Интерактивный граф навыков"><g id="scene"></g></svg><div class="graph-legend"><span><i class="legend-skill"></i> <span data-i="legendSkill">Навык</span></span><span><i class="legend-project"></i> <span data-i="legendProject">Проект</span></span></div></div>
+<div class="graph-panel" id="graph-detail"><span class="eyebrow">NODE / DETAILS</span><h3 data-i="chooseNode">Выбери узел</h3><p data-i="chooseText">Перетащи узлы, приблизь карту или нажми на технологию. Связи основаны на открытых языках и темах репозиториев.</p><div id="graph-list" class="graph-list"></div></div></div>
+</div></section>
+<section id="projects" class="section"><div class="section-head"><div class="eyebrow"><span>03</span> / WORK</div><h2 data-i="projectsTitle">Проекты</h2><p data-i="projectsLead">Рабочие приложения, базы данных и исследования. Витрина автоматически подхватывает новые публичные репозитории.</p></div>
+<div class="project-controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск проектов и технологий" data-placeholder="search" autocomplete="off"></label><div id="filters" class="filters" aria-label="Фильтры проектов"></div></div><p class="result-count mono" id="result-count" aria-live="polite"></p>
+<div id="project-grid" class="project-grid"></div><noscript><p>Для интерактивных функций нужен JavaScript. <a href="https://github.com/DarkSwordman999">Все публичные репозитории</a>.</p></noscript>
+</section>
+<section id="contact" class="section contact"><div><div class="eyebrow"><span>04</span> / CONNECTION</div><h2 data-i="contactTitle">Код, исследования, развитие.</h2><p data-i="contactLead">Открытые репозитории, исходный код, тесты и история изменений на GitHub.</p></div><a class="button primary" href="https://github.com/DarkSwordman999" target="_blank" rel="noopener" data-i="visitGitHub">Открыть GitHub ↗︎</a></section>
+</main><footer class="wrap footer"><span>© <span id="year"></span> DarkSwordman999</span><span data-i="footer">Данные из публичного GitHub API · без искусственных коммитов</span><a href="#main" data-i="up">Вверх ↑</a></footer>
+<dialog id="project-dialog"><button class="dialog-close icon" aria-label="Закрыть" type="button">×</button><div id="dialog-content"></div></dialog>
+</body></html>

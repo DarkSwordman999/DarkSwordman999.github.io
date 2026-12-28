@@ -1,0 +1,738 @@
+{
+  "account": "DarkSwordman999",
+  "avatar": "https://avatars.githubusercontent.com/u/241453322?v=4",
+  "profile": "https://github.com/DarkSwordman999",
+  "updatedAt": "2026-12-28T07:07:00Z",
+  "publicCount": 22,
+  "repositories": [
+    {
+      "name": "DarkSwordman999",
+      "description": "Портфолио Владислава: Python-бэкенд, PostgreSQL и анализ данных",
+      "url": "https://github.com/DarkSwordman999/DarkSwordman999",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 17012
+        }
+      ],
+      "topics": [],
+      "pushedAt": "2026-12-28T07:06:09Z",
+      "stars": 1
+    },
+    {
+      "name": "SALES",
+      "description": "Администрирование базы SALES: PostgreSQL и SQL Server, индексы и замеры, резервное копирование, миграция и приложения на C# и Python",
+      "url": "https://github.com/DarkSwordman999/SALES",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 75719
+        },
+        {
+          "name": "PowerShell",
+          "bytes": 65108
+        },
+        {
+          "name": "Shell",
+          "bytes": 62803
+        },
+        {
+          "name": "Batchfile",
+          "bytes": 37431
+        },
+        {
+          "name": "PLpgSQL",
+          "bytes": 32402
+        },
+        {
+          "name": "TSQL",
+          "bytes": 31892
+        },
+        {
+          "name": "C#",
+          "bytes": 7313
+        },
+        {
+          "name": "C++",
+          "bytes": 2655
+        },
+        {
+          "name": "Perl",
+          "bytes": 1000
+        },
+        {
+          "name": "C",
+          "bytes": 929
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 206
+        }
+      ],
+      "topics": [
+        "c",
+        "database",
+        "plpgsql",
+        "postgresql",
+        "sql",
+        "sql-server",
+        "tsql"
+      ],
+      "pushedAt": "2026-12-28T05:52:43Z",
+      "stars": 1
+    },
+    {
+      "name": "construction-doc-storage",
+      "description": "Строительство — хранилище проектной документации с триграммным поиском. C++17, Windows API, Code::Blocks (MinGW-w64)",
+      "url": "https://github.com/DarkSwordman999/construction-doc-storage",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "C++",
+      "languages": [
+        {
+          "name": "C++",
+          "bytes": 59919
+        },
+        {
+          "name": "PowerShell",
+          "bytes": 2181
+        }
+      ],
+      "topics": [
+        "codeblocks",
+        "coursework",
+        "cpp",
+        "cpp17",
+        "gui",
+        "mingw",
+        "oop",
+        "trigram-search",
+        "university-labs",
+        "winapi"
+      ],
+      "pushedAt": "2026-12-27T19:55:59Z",
+      "stars": 1
+    },
+    {
+      "name": "restaurant-order-system",
+      "description": "Ресторан — обработка заказов: зал / кухня. C++17, Windows API, Code::Blocks (MinGW-w64)",
+      "url": "https://github.com/DarkSwordman999/restaurant-order-system",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "C++",
+      "languages": [
+        {
+          "name": "C++",
+          "bytes": 32661
+        },
+        {
+          "name": "PLpgSQL",
+          "bytes": 6358
+        },
+        {
+          "name": "PowerShell",
+          "bytes": 5550
+        },
+        {
+          "name": "Python",
+          "bytes": 3131
+        }
+      ],
+      "topics": [
+        "codeblocks",
+        "coursework",
+        "cpp",
+        "cpp17",
+        "gui",
+        "mingw",
+        "oop",
+        "university-labs",
+        "winapi"
+      ],
+      "pushedAt": "2026-12-27T18:35:58Z",
+      "stars": 1
+    },
+    {
+      "name": "flower-demand-planning",
+      "description": "Demand forecasting and purchasing for flower shops with 14-day forecasts, supplier order recommendations, expiry tracking and FEFO inventory management.",
+      "url": "https://github.com/DarkSwordman999/flower-demand-planning",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 2079142
+        },
+        {
+          "name": "TypeScript",
+          "bytes": 166517
+        },
+        {
+          "name": "HTML",
+          "bytes": 9360
+        },
+        {
+          "name": "CSS",
+          "bytes": 2304
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 1185
+        },
+        {
+          "name": "Shell",
+          "bytes": 1113
+        },
+        {
+          "name": "Mako",
+          "bytes": 635
+        },
+        {
+          "name": "Batchfile",
+          "bytes": 302
+        }
+      ],
+      "topics": [
+        "demand-forecasting",
+        "demand-planning",
+        "docker",
+        "fastapi",
+        "fefo",
+        "inventory-management",
+        "postgresql",
+        "python",
+        "react",
+        "replenishment",
+        "retail",
+        "time-series",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-28T06:59:50Z",
+      "stars": 1
+    },
+    {
+      "name": "credit-scoring-dss",
+      "description": "Credit decision support for retail lending with an explainable scorecard, default risk estimates, underwriting workflows and portfolio monitoring.",
+      "url": "https://github.com/DarkSwordman999/credit-scoring-dss",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 2257089
+        },
+        {
+          "name": "TypeScript",
+          "bytes": 173888
+        },
+        {
+          "name": "HTML",
+          "bytes": 11397
+        },
+        {
+          "name": "CSS",
+          "bytes": 3030
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 1185
+        },
+        {
+          "name": "Shell",
+          "bytes": 864
+        },
+        {
+          "name": "Mako",
+          "bytes": 635
+        },
+        {
+          "name": "Batchfile",
+          "bytes": 311
+        }
+      ],
+      "topics": [
+        "credit-risk",
+        "credit-scoring",
+        "decision-support",
+        "docker",
+        "fastapi",
+        "fintech",
+        "postgresql",
+        "python",
+        "react",
+        "risk-management",
+        "scorecard",
+        "typescript",
+        "underwriting"
+      ],
+      "pushedAt": "2026-12-28T06:59:45Z",
+      "stars": 1
+    },
+    {
+      "name": "1c-enterprise-ml",
+      "description": "Прогноз оттока внутри 1С:УТ на BSL. Обучение, ранжирование, отчёты СКД и контроль доступа без внешнего ML-сервиса.",
+      "url": "https://github.com/DarkSwordman999/1c-enterprise-ml",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "1C Enterprise",
+      "languages": [
+        {
+          "name": "1C Enterprise",
+          "bytes": 175283
+        },
+        {
+          "name": "PowerShell",
+          "bytes": 44973
+        },
+        {
+          "name": "Shell",
+          "bytes": 3488
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 287
+        }
+      ],
+      "topics": [
+        "1c",
+        "1c-enterprise",
+        "bsl",
+        "churn-prediction",
+        "customer-retention",
+        "logistic-regression",
+        "machine-learning"
+      ],
+      "pushedAt": "2026-12-27T16:39:01Z",
+      "stars": 0
+    },
+    {
+      "name": "TAXI-db",
+      "description": "A PostgreSQL analytics project with 730K Chicago taxi trips, daily ETL, star schema, PL/pgSQL and query optimization.",
+      "url": "https://github.com/DarkSwordman999/TAXI-db",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 152805
+        },
+        {
+          "name": "Shell",
+          "bytes": 43906
+        },
+        {
+          "name": "PLpgSQL",
+          "bytes": 19883
+        },
+        {
+          "name": "Batchfile",
+          "bytes": 3288
+        }
+      ],
+      "topics": [
+        "postgresql",
+        "sql",
+        "etl",
+        "chicago-taxi",
+        "data-analytics",
+        "data-engineering",
+        "query-optimization"
+      ],
+      "pushedAt": "2026-12-28T07:00:00Z",
+      "stars": 1
+    },
+    {
+      "name": "VUZ-db",
+      "description": "Аналитика Open University на OULAD: PostgreSQL, 10,7 млн записей активности, когортные отчёты, GUI, CSV и автотесты",
+      "url": "https://github.com/DarkSwordman999/VUZ-db",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 16306
+        },
+        {
+          "name": "Shell",
+          "bytes": 2710
+        }
+      ],
+      "topics": [
+        "database",
+        "postgresql",
+        "sql"
+      ],
+      "pushedAt": "2026-12-28T06:42:53Z",
+      "stars": 1
+    },
+    {
+      "name": "visual-prolog-llm",
+      "description": "",
+      "url": "https://github.com/DarkSwordman999/visual-prolog-llm",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Prolog",
+      "languages": [
+        {
+          "name": "Prolog",
+          "bytes": 3201244
+        },
+        {
+          "name": "Python",
+          "bytes": 109086
+        },
+        {
+          "name": "Jupyter Notebook",
+          "bytes": 11767
+        },
+        {
+          "name": "Jinja",
+          "bytes": 5014
+        },
+        {
+          "name": "Perl",
+          "bytes": 138
+        }
+      ],
+      "topics": [],
+      "pushedAt": "2026-12-28T05:50:51Z",
+      "stars": 0
+    },
+    {
+      "name": "socioeconomic-factors-analysis",
+      "description": "Исследование взаимосвязей факторов социально-экономического развития",
+      "url": "https://github.com/DarkSwordman999/socioeconomic-factors-analysis",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 219171
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 745
+        }
+      ],
+      "topics": [
+        "data-analysis",
+        "pandas",
+        "python",
+        "regression",
+        "rosstat"
+      ],
+      "pushedAt": "2026-12-28T04:11:13Z",
+      "stars": 1
+    },
+    {
+      "name": "the_snake",
+      "description": "🐍 Змейка на Python: Pygame, ООП, pytest, flake8. Учебный проект Yandex Practicum",
+      "url": "https://github.com/DarkSwordman999/the_snake",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 15579
+        }
+      ],
+      "topics": [
+        "pygame",
+        "pytest",
+        "python",
+        "yandex-practicum"
+      ],
+      "pushedAt": "2026-09-10T03:35:08Z",
+      "stars": 1
+    },
+    {
+      "name": "lab8_Ecosystem",
+      "description": "Лабораторная работа №8: Poetry, requests, argparse, MVC, Repository, слои (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab8_Ecosystem",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 28101
+        }
+      ],
+      "topics": [
+        "argparse",
+        "mvc",
+        "poetry",
+        "python",
+        "university-labs"
+      ],
+      "pushedAt": "2026-09-30T17:17:33Z",
+      "stars": 1
+    },
+    {
+      "name": "lab7_Databases",
+      "description": "Лабораторная работа №7: работа с СУБД в Python — sqlite3, SQLAlchemy, Alembic (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab7_Databases",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 27202
+        },
+        {
+          "name": "Mako",
+          "bytes": 453
+        }
+      ],
+      "topics": [
+        "alembic",
+        "python",
+        "sqlalchemy",
+        "sqlite",
+        "university-labs"
+      ],
+      "pushedAt": "2026-09-30T17:03:03Z",
+      "stars": 1
+    },
+    {
+      "name": "lab6_Web",
+      "description": "Лабораторная работа №6: веб-программирование на Python, FastAPI (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab6_Web",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 25560
+        },
+        {
+          "name": "HTML",
+          "bytes": 1948
+        },
+        {
+          "name": "CSS",
+          "bytes": 982
+        }
+      ],
+      "topics": [
+        "fastapi",
+        "python",
+        "university-labs",
+        "web"
+      ],
+      "pushedAt": "2026-09-30T16:35:25Z",
+      "stars": 1
+    },
+    {
+      "name": "lab5_GUI",
+      "description": "Лабораторная работа №5: визуальное программирование на Python (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab5_GUI",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 32348
+        }
+      ],
+      "topics": [
+        "gui",
+        "python",
+        "university-labs"
+      ],
+      "pushedAt": "2026-09-30T16:17:19Z",
+      "stars": 1
+    },
+    {
+      "name": "lab4_Functional",
+      "description": "Лабораторная работа №4: функциональное программирование на Python (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab4_Functional",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 11112
+        }
+      ],
+      "topics": [
+        "functional-programming",
+        "python",
+        "university-labs"
+      ],
+      "pushedAt": "2026-09-30T16:06:06Z",
+      "stars": 1
+    },
+    {
+      "name": "lab3_OOP",
+      "description": "Лабораторная работа №3: ООП на Python (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab3_OOP",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 20048
+        }
+      ],
+      "topics": [
+        "oop",
+        "python",
+        "university-labs"
+      ],
+      "pushedAt": "2026-09-30T16:05:51Z",
+      "stars": 1
+    },
+    {
+      "name": "lab2_Python",
+      "description": "Лабораторная работа №2: структурное программирование на Python (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab2_Python",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 13431
+        }
+      ],
+      "topics": [
+        "python",
+        "university-labs"
+      ],
+      "pushedAt": "2026-09-30T15:34:32Z",
+      "stars": 1
+    },
+    {
+      "name": "lab1_Git",
+      "description": "Лабораторная работа №1: Git — ветки, слияние, работа с GitHub на примере Todo List (вариант 10)",
+      "url": "https://github.com/DarkSwordman999/lab1_Git",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 2144
+        }
+      ],
+      "topics": [
+        "git",
+        "github",
+        "python",
+        "university-labs"
+      ],
+      "pushedAt": "2026-09-15T20:50:14Z",
+      "stars": 1
+    },
+    {
+      "name": "kittygram-final-ad",
+      "description": "Kittygram — fullstack-приложение на Django + React в Docker. CI/CD через GitHub Actions. Учебный проект Yandex Practicum.",
+      "url": "https://github.com/DarkSwordman999/kittygram-final-ad",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 50159
+        },
+        {
+          "name": "CSS",
+          "bytes": 32840
+        },
+        {
+          "name": "Python",
+          "bytes": 23235
+        },
+        {
+          "name": "HTML",
+          "bytes": 1704
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 315
+        }
+      ],
+      "topics": [
+        "django",
+        "docker",
+        "github-actions",
+        "react",
+        "yandex-practicum"
+      ],
+      "pushedAt": "2026-12-27T19:50:50Z",
+      "stars": 1
+    },
+    {
+      "name": "api-final-yatube-ad",
+      "description": "Финальная версия Yatube API: посты, комментарии, группы, подписки, JWT. Django + DRF + SimpleJWT. Учебный проект Yandex Practicum.",
+      "url": "https://github.com/DarkSwordman999/api-final-yatube-ad",
+      "homepage": "",
+      "archived": false,
+      "fork": false,
+      "language": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 67789
+        },
+        {
+          "name": "Shell",
+          "bytes": 1014
+        },
+        {
+          "name": "HTML",
+          "bytes": 640
+        }
+      ],
+      "topics": [
+        "api",
+        "django",
+        "django-rest-framework",
+        "jwt",
+        "yandex-practicum"
+      ],
+      "pushedAt": "2026-09-12T09:58:43Z",
+      "stars": 1
+    }
+  ]
+}
