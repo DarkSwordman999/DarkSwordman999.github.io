@@ -26,6 +26,7 @@ try:
         cards=page.locator(".project-card").evaluate_all("els=>els.map(e=>({label:e.querySelector('h3').textContent,preview:!!e.querySelector('img')}))")
         assert not any(not cards[i]["preview"] and cards[i+1]["preview"] for i in range(len(cards)-1))
         assert not any(x["label"].startswith("lab") or x["label"] in {"Snake","Kittygram","Yatube API"} for x in cards)
+        assert any(x["label"]=="Snake RL Lab" and x["preview"] for x in cards)
         page.locator(".project-open").first.click()
         assert page.locator("dialog").is_visible()
         assert page.locator("dialog .project-reason").is_visible()

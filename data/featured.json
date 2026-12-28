@@ -134,11 +134,17 @@
     "whyEn": "Inspect a Django REST Framework API for publications and subscriptions."
   },
   "the_snake": {
-    "title": "Snake",
-    "category": "desktop",
-    "ru": "Игра на Pygame с объектной архитектурой и автотестами.",
-    "en": "Pygame game with object-oriented architecture and automated tests.",
-    "whyRu": "Посмотреть реализацию игровой логики на Pygame и автотесты.",
-    "whyEn": "Explore Pygame game logic and automated tests."
+    "title": "Snake RL Lab",
+    "category": "ml",
+    "showcase": true,
+    "preview": "assets/snake-rl.webp",
+    "previewPath": "docs/rl/assets/agent-preview.png",
+    "ru": "Самостоятельное RL-расширение классической Змейки: Q-learning, Double DQN и игровой интерфейс.",
+    "en": "Independent Snake RL extension: tabular Q-learning, Double DQN and a playable visualizer.",
+    "detailRu": "Три независимых seed и 100 отложенных игр: Double DQN 41,26 яблока в среднем, greedy 24,79, BFS 48,25. Веса, тесты и сравнение на 32×24 без дообучения.",
+    "detailEn": "Three training seeds and 100 held-out games: Double DQN 41.26 mean apples, greedy 24.79, BFS 48.25. Weights, tests and zero-shot transfer to 32×24.",
+    "whyRu": "Запустить обученного агента, увидеть реальные траектории и воспроизвести сравнение RL с классическим планированием.",
+    "whyEn": "Run the trained agent, inspect actual gameplay and reproduce RL versus classical planning benchmarks.",
+    "evidence": "docs/rl/EXPERIMENT.md"
   }
 }
