@@ -1,15 +1,118 @@
 {
-  "credit-scoring-dss":{"title":"CreditDSS","category":"ml","preview":"assets/credit.webp","previewPath":"docs/screenshots/latest-score.png","demo":"https://creditdss-demo.onrender.com/","ru":"Кредитный процесс от регистрации заявки до решения, объяснимая оценка риска, роли и аудит.","en":"Credit applications, explainable risk assessment, underwriting, roles and audit.","detailRu":"Рабочее приложение со скоринговой картой; исследовательские модели требуют валидации на целевых банковских данных.","detailEn":"Working application with an expert scorecard; research models need validation on target banking data.","evidence":"docs/METHODOLOGY.md"},
-  "flower-demand-planning":{"title":"FloraPlan","category":"ml","preview":"assets/flora.webp","previewPath":"docs/screenshots/latest-order-calculation.png","demo":"https://floraplan-demo.onrender.com/","ru":"Прогноз спроса и закупки, контроль остатков, сроков реализации и FEFO.","en":"Demand forecasting, purchase planning, stock and shelf-life management.","detailRu":"Прогнозирование, формирование черновика заказа и ролевой интерфейс. Демонстрационные данные не заменяют реальную розничную историю.","detailEn":"Forecasting, purchase drafts and role-based workflows. Demo history is not a substitute for real retail data.","evidence":"docs/RENDER_ROLE_RUN.md"},
-  "SALES":{"title":"SALES","category":"data","ru":"Администрирование базы продаж и остатков, SQL-отчёты, конкурентные транзакции и восстановление.","en":"Sales and inventory database administration, SQL reports, concurrent transactions and recovery.","detailRu":"PostgreSQL и SQL Server: миграции, резервные копии и воспроизводимые проверки.","detailEn":"PostgreSQL and SQL Server: migration, backups and reproducible verification.","evidence":"docs/setup.md"},
-  "VUZ-db":{"title":"VUZ-db","category":"data","preview":"assets/vuz.webp","previewPath":"docs/demo/activity.png","ru":"Аналитика Open University: обезличенные данные, когортные отчёты, GUI и экспорт CSV.","en":"Open University analytics: anonymized data, cohort reports, GUI and CSV export.","detailRu":"Проверяемый транзакционный импорт OULAD. Объём и актуальные измерения приведены в README.","detailEn":"Verified transactional OULAD import. See the repository for measured results."},
-  "TAXI-db":{"title":"TAXI-db","category":"data","preview":"assets/taxi.webp","previewPath":"docs/demo/dashboard.png","ru":"Chicago Taxi: ежедневный ETL, аналитические SQL-отчёты, индексы и настольное приложение.","en":"Chicago Taxi: daily ETL, analytical SQL reports, indexes and desktop interface.","detailRu":"Реальные открытые поездки; контрольные точки загрузки и воспроизводимые B-tree/BRIN-замеры.","detailEn":"Real open trip data, import checkpoints and reproducible B-tree/BRIN benchmarks.","evidence":"docs/benchmark-date-index.md"},
-  "1c-enterprise-ml":{"title":"1C Enterprise ML","category":"enterprise","ru":"Модель оттока внутри 1С:УТ на BSL, без внешнего ML-сервиса.","en":"Customer churn model inside 1C Trade Management, without an external ML service.","detailRu":"Локальное обучение логистической регрессии, отчёты СКД и разграничение доступа.","detailEn":"Local logistic regression, reports and access control.","evidence":"docs/release-v1.1.md"},
-  "restaurant-order-system":{"title":"Restaurant POS","category":"desktop","ru":"Нативное WinAPI-приложение: зал, кухня, заказы и PostgreSQL.","en":"Native WinAPI application: restaurant floor, kitchen, orders and PostgreSQL."},
-  "construction-doc-storage":{"title":"DocStorage","category":"desktop","ru":"Нативный каталог проектной документации с SQLite и триграммным поиском.","en":"Native engineering-document catalog with SQLite and trigram search."},
-  "visual-prolog-llm":{"title":"Visual Prolog LLM","category":"ml","ru":"Исследование дообучения языковой модели для Visual Prolog.","en":"Research on fine-tuning a language model for Visual Prolog."},
-  "socioeconomic-factors-analysis":{"title":"Regional analytics","category":"ml","ru":"Анализ социально-экономических факторов регионов России на данных Росстата.","en":"Socioeconomic analysis of Russian regions on Rosstat data.","evidence":"results/REPORT.md"},
-  "kittygram-final-ad":{"title":"Kittygram","category":"backend","ru":"Фотоальбом: Django REST API, React и контейнеризированное развёртывание.","en":"Photo album: Django REST API, React and containerized deployment."},
-  "api-final-yatube-ad":{"title":"Yatube API","category":"backend","ru":"API социальной сети на Django REST Framework.","en":"Social network API built with Django REST Framework."},
-  "the_snake":{"title":"Snake","category":"desktop","ru":"Игра на Pygame с объектной архитектурой и автотестами.","en":"Pygame game with object-oriented architecture and automated tests."}
+  "credit-scoring-dss": {
+    "title": "CreditDSS",
+    "category": "ml",
+    "preview": "assets/credit.webp",
+    "previewPath": "docs/screenshots/latest-score.png",
+    "demo": "https://creditdss-demo.onrender.com/",
+    "ru": "Кредитный процесс от регистрации заявки до решения, объяснимая оценка риска, роли и аудит.",
+    "en": "Credit applications, explainable risk assessment, underwriting, roles and audit.",
+    "detailRu": "Рабочее приложение со скоринговой картой; исследовательские модели требуют валидации на целевых банковских данных.",
+    "detailEn": "Working application with an expert scorecard; research models need validation on target banking data.",
+    "evidence": "docs/METHODOLOGY.md"
+  },
+  "flower-demand-planning": {
+    "title": "FloraPlan",
+    "category": "ml",
+    "preview": "assets/flora.webp",
+    "previewPath": "docs/screenshots/latest-order-calculation.png",
+    "demo": "https://floraplan-demo.onrender.com/",
+    "ru": "Прогноз спроса и закупки, контроль остатков, сроков реализации и FEFO.",
+    "en": "Demand forecasting, purchase planning, stock and shelf-life management.",
+    "detailRu": "Прогнозирование, формирование черновика заказа и ролевой интерфейс. Демонстрационные данные не заменяют реальную розничную историю.",
+    "detailEn": "Forecasting, purchase drafts and role-based workflows. Demo history is not a substitute for real retail data.",
+    "evidence": "docs/RENDER_ROLE_RUN.md"
+  },
+  "SALES": {
+    "title": "SALES",
+    "category": "data",
+    "ru": "Администрирование базы продаж и остатков, SQL-отчёты, конкурентные транзакции и восстановление.",
+    "en": "Sales and inventory database administration, SQL reports, concurrent transactions and recovery.",
+    "detailRu": "PostgreSQL и SQL Server: миграции, резервные копии и воспроизводимые проверки.",
+    "detailEn": "PostgreSQL and SQL Server: migration, backups and reproducible verification.",
+    "evidence": "docs/setup.md",
+    "preview": "assets/sales.webp",
+    "previewPath": "docs/retail-monthly-sales.png"
+  },
+  "VUZ-db": {
+    "title": "VUZ-db",
+    "category": "data",
+    "preview": "assets/vuz.webp",
+    "previewPath": "docs/demo/activity.png",
+    "ru": "Аналитика Open University: обезличенные данные, когортные отчёты, GUI и экспорт CSV.",
+    "en": "Open University analytics: anonymized data, cohort reports, GUI and CSV export.",
+    "detailRu": "Проверяемый транзакционный импорт OULAD. Объём и актуальные измерения приведены в README.",
+    "detailEn": "Verified transactional OULAD import. See the repository for measured results."
+  },
+  "TAXI-db": {
+    "title": "TAXI-db",
+    "category": "data",
+    "preview": "assets/taxi.webp",
+    "previewPath": "docs/demo/dashboard.png",
+    "ru": "Chicago Taxi: ежедневный ETL, аналитические SQL-отчёты, индексы и настольное приложение.",
+    "en": "Chicago Taxi: daily ETL, analytical SQL reports, indexes and desktop interface.",
+    "detailRu": "Реальные открытые поездки; контрольные точки загрузки и воспроизводимые B-tree/BRIN-замеры.",
+    "detailEn": "Real open trip data, import checkpoints and reproducible B-tree/BRIN benchmarks.",
+    "evidence": "docs/benchmark-date-index.md"
+  },
+  "1c-enterprise-ml": {
+    "title": "1C Enterprise ML",
+    "category": "enterprise",
+    "ru": "Модель оттока внутри 1С:УТ на BSL, без внешнего ML-сервиса.",
+    "en": "Customer churn model inside 1C Trade Management, without an external ML service.",
+    "detailRu": "Локальное обучение логистической регрессии, отчёты СКД и разграничение доступа.",
+    "detailEn": "Local logistic regression, reports and access control.",
+    "evidence": "docs/release-v1.1.md",
+    "preview": "assets/enterprise.webp",
+    "previewPath": "docs/results/pilot/Отбор.png"
+  },
+  "restaurant-order-system": {
+    "title": "Restaurant POS",
+    "category": "desktop",
+    "ru": "Нативное WinAPI-приложение: зал, кухня, заказы и PostgreSQL.",
+    "en": "Native WinAPI application: restaurant floor, kitchen, orders and PostgreSQL.",
+    "preview": "assets/restaurant.webp",
+    "previewPath": "screenshots/hall-preview.png"
+  },
+  "construction-doc-storage": {
+    "title": "DocStorage",
+    "category": "desktop",
+    "ru": "Нативный каталог проектной документации с SQLite и триграммным поиском.",
+    "en": "Native engineering-document catalog with SQLite and trigram search.",
+    "preview": "assets/docstorage.webp",
+    "previewPath": "screenshots/registry-preview.png"
+  },
+  "visual-prolog-llm": {
+    "title": "Visual Prolog LLM",
+    "category": "ml",
+    "ru": "Исследование дообучения языковой модели для Visual Prolog.",
+    "en": "Research on fine-tuning a language model for Visual Prolog."
+  },
+  "socioeconomic-factors-analysis": {
+    "title": "Regional analytics",
+    "category": "ml",
+    "ru": "Анализ социально-экономических факторов регионов России на данных Росстата.",
+    "en": "Socioeconomic analysis of Russian regions on Rosstat data.",
+    "evidence": "results/REPORT.md",
+    "preview": "assets/regions.webp",
+    "previewPath": "results/figures/effects.png"
+  },
+  "kittygram-final-ad": {
+    "title": "Kittygram",
+    "category": "backend",
+    "ru": "Фотоальбом: Django REST API, React и контейнеризированное развёртывание.",
+    "en": "Photo album: Django REST API, React and containerized deployment."
+  },
+  "api-final-yatube-ad": {
+    "title": "Yatube API",
+    "category": "backend",
+    "ru": "API социальной сети на Django REST Framework.",
+    "en": "Social network API built with Django REST Framework."
+  },
+  "the_snake": {
+    "title": "Snake",
+    "category": "desktop",
+    "ru": "Игра на Pygame с объектной архитектурой и автотестами.",
+    "en": "Pygame game with object-oriented architecture and automated tests."
+  }
 }
