@@ -7,9 +7,9 @@
     "demo": "https://creditdss-demo.onrender.com/",
     "ru": "Кредитный процесс от регистрации заявки до решения, объяснимая оценка риска, роли и аудит.",
     "en": "Credit applications, explainable risk assessment, underwriting, roles and audit.",
-    "detailRu": "Пакетный асинхронный скоринг: 3 912 локальных вычислений, 0 ошибок, p95 490 мс. Исследовательские ML-модели требуют валидации на целевых банковских данных.",
-    "detailEn": "Bounded concurrent batch scoring: 3,912 local test evaluations, zero errors, p95 490 ms. Research models still need validation on target banking data.",
-    "evidence": "docs/PARALLEL_SCORING.md",
+    "detailRu": "Пакетный асинхронный скоринг: 3 912 локальных вычислений, 0 ошибок. pgvector + pg_trgm: 90% Recall@10 на отдельной выборке документации. Модели требуют целевых данных.",
+    "detailEn": "Bounded batch scoring: 3,912 local evaluations, zero errors. pgvector + pg_trgm: 90% Recall@10 on separate documentation queries. Models require target data.",
+    "evidence": "research/retrieval/README.md",
     "whyRu": "Попробовать процесс оформления заявки и увидеть, как формируется объяснимое решение о риске.",
     "whyEn": "Try the credit application workflow and inspect how an explainable risk decision is produced."
   },
@@ -21,9 +21,9 @@
     "demo": "https://floraplan-demo.onrender.com/",
     "ru": "Прогноз спроса и закупки, контроль остатков, сроков реализации и FEFO.",
     "en": "Demand forecasting, purchase planning, stock and shelf-life management.",
-    "detailRu": "На 100 реальных рядах оптового рынка прогретый пул ускорил ядро прогноза в 3,93 раза; холодный запуск медленнее. Это замер скорости, не точности розничного прогноза.",
-    "detailEn": "On 100 real wholesale market series, a warm process pool ran the forecast kernel 3.93× faster; cold startup was slower. This measures speed, not retail forecast accuracy.",
-    "evidence": "docs/PARALLEL_FORECAST.md",
+    "detailRu": "Опциональный прогретый пул: 3,11× на повторном прогнозе 100 реальных рядов. Каталог 69 наблюдавшихся цветов: гибрид FTS+pg_trgm, 100% Recall@10 на 10 контролируемых опечатках.",
+    "detailEn": "Opt-in warm pool: 3.11× on repeated forecasts of 100 real series. 69 observed flower labels: FTS+pg_trgm, 100% Recall@10 on 10 controlled typo queries.",
+    "evidence": "research/retrieval/README.md",
     "whyRu": "Посмотреть, как прогноз превращается в черновик закупки с учётом остатков и сроков годности.",
     "whyEn": "See how a forecast becomes a purchasing draft constrained by inventory and shelf life."
   },
@@ -47,10 +47,11 @@
     "previewPath": "docs/demo/activity.png",
     "ru": "Аналитика Open University: обезличенные данные, когортные отчёты, GUI и экспорт CSV.",
     "en": "Open University analytics: anonymized data, cohort reports, GUI and CSV export.",
-    "detailRu": "Проверяемый транзакционный импорт OULAD. Объём и актуальные измерения приведены в README.",
-    "detailEn": "Verified transactional OULAD import. See the repository for measured results.",
+    "detailRu": "10,65 млн записей активности OULAD. Экспорт отчётов из одного MVCC-снимка: 1,85×; FTS/pgvector/pg_trgm: 92,5% Recall@10 на 20 запросах документации.",
+    "detailEn": "10.65 million OULAD activity records. Shared MVCC snapshot reports: 1.85×; FTS/pgvector/pg_trgm: 92.5% Recall@10 on 20 documentation queries.",
     "whyRu": "Запустить отчёты по 10,65 млн записей активности и сравнить способы оптимизации SQL.",
-    "whyEn": "Run reports over 10.65 million activity records and compare SQL optimization strategies."
+    "whyEn": "Run reports over 10.65 million activity records and compare SQL optimization strategies.",
+    "evidence": "docs/SEARCH.md"
   },
   "TAXI-db": {
     "title": "TAXI-db",
@@ -59,9 +60,9 @@
     "previewPath": "docs/demo/dashboard.png",
     "ru": "Chicago Taxi: ежедневный ETL, аналитические SQL-отчёты, индексы и настольное приложение.",
     "en": "Chicago Taxi: daily ETL, analytical SQL reports, indexes and desktop interface.",
-    "detailRu": "Реальные открытые поездки; контрольные точки загрузки и воспроизводимые B-tree/BRIN-замеры.",
-    "detailEn": "Real open trip data, import checkpoints and reproducible B-tree/BRIN benchmarks.",
-    "evidence": "docs/benchmark-date-index.md",
+    "detailRu": "852 000 реальных поездок: C++17 предпроверка ETL в 4 потока, 11,05× относительно последовательного Python, все 426 результатов совпали.",
+    "detailEn": "852,000 real rides: four-thread C++17 ETL preflight, 11.05× vs sequential Python, all 426 archive results matched.",
+    "evidence": "docs/ETL_PARALLEL.md",
     "whyRu": "Разобрать ежедневную загрузку открытых поездок, SQL-аналитику и сравнение индексов.",
     "whyEn": "Explore daily public-trip ingestion, SQL analytics and index comparisons."
   },
@@ -104,7 +105,10 @@
     "ru": "Исследование дообучения языковой модели для Visual Prolog.",
     "en": "Research on fine-tuning a language model for Visual Prolog.",
     "whyRu": "Изучить эксперимент дообучения для нишевого языка и его методику оценки.",
-    "whyEn": "Explore a fine-tuning experiment for a niche programming language and its evaluation methodology."
+    "whyEn": "Explore a fine-tuning experiment for a niche programming language and its evaluation methodology.",
+    "detailRu": "929 публичных Wiki-фрагментов; E5, кодовые эмбеддинги, BM25 и триграммы в Qdrant, 73% Recall@10 на новой выборке из 100 запросов. Генерация с RAG и обучение 7B требуют GPU и компиляции.",
+    "detailEn": "929 public Wiki fragments; E5, code embeddings, BM25 and trigrams in Qdrant, 73% Recall@10 on a new group of 100 queries. RAG generation and 7B training need GPU and compilation.",
+    "evidence": "docs/RETRIEVAL.md"
   },
   "socioeconomic-factors-analysis": {
     "title": "Regional analytics",
