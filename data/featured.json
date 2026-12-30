@@ -7,11 +7,11 @@
     "demo": "https://creditdss-demo.onrender.com/",
     "ru": "Кредитный процесс от регистрации заявки до решения, объяснимая оценка риска, роли и аудит.",
     "en": "Credit applications, explainable risk assessment, underwriting, roles and audit.",
-    "detailRu": "Пакетный асинхронный скоринг: 3 912 локальных вычислений, 0 ошибок. pgvector + pg_trgm: 90% Recall@10 на отдельной выборке документации. Модели требуют целевых данных.",
-    "detailEn": "Bounded batch scoring: 3,912 local evaluations, zero errors. pgvector + pg_trgm: 90% Recall@10 on separate documentation queries. Models require target data.",
-    "evidence": "research/retrieval/README.md",
-    "whyRu": "Попробовать процесс оформления заявки и увидеть, как формируется объяснимое решение о риске.",
-    "whyEn": "Try the credit application workflow and inspect how an explainable risk decision is produced."
+    "detailRu": "Реестр 100 тыс. технических заявок, 20 пользователей: p95 832 → 510 мс. Надёжная опциональная очередь скоринга, исторические ревизии и ПДН. Банковская валидность модели не подтверждена.",
+    "detailEn": "Registry, 100k engineering-test applications and 20 readers: p95 832 → 510 ms. Opt-in durable scoring queue, historical revisions and affordability. Bank model validity is unconfirmed.",
+    "evidence": "docs/INTEGRATION_REGISTRY_QUEUE_WINDOWS_20261230.md",
+    "whyRu": "Посмотреть объяснимую оценку риска и историю решения в публичной витрине (read-only), изучить воспроизводимые замеры и защиту данных в репозитории.",
+    "whyEn": "Inspect explainable risk decisions in the public read-only showcase, then explore reproducible benchmarks and data safeguards in the repository."
   },
   "flower-demand-planning": {
     "title": "FloraPlan",
